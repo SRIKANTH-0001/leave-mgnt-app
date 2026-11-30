@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import LeaveTable from '../components/LeaveTable'
 import { useSearchParams } from 'react-router-dom'
-import { useLeaves } from '../context/LeaveContext'
+import { useDispatch, useSelector } from 'react-redux'
+import { cancelLeave, updateLeaveStatus } from '../features/leaves/leavesSlice'
+import { selectRecentLeaves } from '../features/leaves/leaveSelectors'
 
 const History = () => {
-    const { leaves, cancelLeave, approveLeave, rejectLeave } = useLeaves()
+    const dispatch = useDispatch()
+    const leaves = useSelector(selectRecentLeaves)
     const [searchParams, setSearchParams] = useSearchParams()
     const [actionError, setActionError] = useState('')
     const statusFilter = searchParams.get('status');
@@ -23,10 +26,8 @@ const History = () => {
     const handleCancel = async (id) => {
         setActionError('')
         try {
-            const cancelled = await cancelLeave(id)
-            if (cancelled) {
-                setSearchParams({})
-            }
+            await dispatch(cancelLeave(id)).unwrap()
+            setSearchParams({})
         } catch (error) {
             setActionError(error.message)
         }
@@ -35,11 +36,7 @@ const History = () => {
     const handleReview = async (id, status) => {
         setActionError('')
         try {
-            if (status === 'Approved') {
-                await approveLeave(id)
-            } else if (status === 'Rejected') {
-                await rejectLeave(id)
-            }
+            await dispatch(updateLeaveStatus({ leaveId: id, status })).unwrap()
         } catch (error) {
             setActionError(error.message)
         }

@@ -1,6 +1,8 @@
+import { useEffect } from "react"
 import Header from "./components/Header"
 import { Routes, Route } from "react-router-dom"
-import { useLeaves } from "./context/LeaveContext"
+import { useDispatch, useSelector } from "react-redux"
+import { fetchLeaves, fetchLeaveTypes } from "./features/leaves/leavesSlice"
 import Home from "./pages/Home";
 import History from "./pages/History";
 import Apply from "./pages/Apply";
@@ -8,20 +10,33 @@ import LeaveDetail from "./pages/LeaveDetail";
 import NotFound from "./pages/NotFound";
 
 function App() {
-  const { loading, error } = useLeaves()
+  const dispatch = useDispatch()
+  const { status, error, leaveTypesStatus, leaveTypesError } = useSelector(
+    (state) => state.leaves
+  )
 
-  if (loading) {
+  useEffect(() => {
+    dispatch(fetchLeaves())
+    dispatch(fetchLeaveTypes())
+  }, [dispatch])
+
+  const isLoading = [status, leaveTypesStatus].some(
+    (requestStatus) => requestStatus === "idle" || requestStatus === "loading"
+  )
+  const loadError = error ?? leaveTypesError
+
+  if (isLoading) {
     return (
       <>
         <Header />
         <main className="mx-auto mt-7 mb-14 w-[calc(100%-64px)] max-w-[1080px] max-[641px]:mt-7 max-[641px]:w-[calc(100%-40px)] max-[391px]:w-[calc(100%-32px)]">Loading...</main>
       </>
     );
-  } else if (error) {
+  } else if (loadError) {
     return (
       <>
         <Header />
-        <main className="mx-auto mt-7 mb-14 w-[calc(100%-64px)] max-w-[1080px] max-[641px]:mt-7 max-[641px]:w-[calc(100%-40px)] max-[391px]:w-[calc(100%-32px)]">Error: {error}</main>
+        <main className="mx-auto mt-7 mb-14 w-[calc(100%-64px)] max-w-[1080px] max-[641px]:mt-7 max-[641px]:w-[calc(100%-40px)] max-[391px]:w-[calc(100%-32px)]">Error: {loadError}</main>
       </>
     );
   }

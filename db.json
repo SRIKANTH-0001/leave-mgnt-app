@@ -45,30 +45,21 @@
       "status": "Approved"
     },
     {
-      "id": "8lWSzxJPt-o",
+      "id": "oi__5oBmPL0",
       "type": "Casual",
-      "from": "2026-11-29",
-      "to": "2026-11-29",
-      "days": 1,
-      "reason": "I felt dizzy after woke up in the morning..So,I need leave to check it on Hospital",
-      "status": "Rejected"
-    },
-    {
-      "id": "QrRl1RIkHos",
-      "type": "Sick",
-      "from": "2026-11-30",
-      "to": "2026-11-30",
-      "days": 1,
-      "reason": "YesterDay,A drop of rain hit me.So,I got cold..",
-      "status": "Approved"
-    },
-    {
-      "id": "3GO_0buWLXM",
-      "type": "Sick",
       "from": "2026-12-01",
+      "to": "2026-12-01",
+      "days": 1,
+      "reason": "Family Function",
+      "status": "Pending"
+    },
+    {
+      "id": 5,
+      "type": "Casual",
+      "from": "2026-12-02",
       "to": "2026-12-02",
-      "days": 2,
-      "reason": "I ate Ice Cream.So,I got Cold.",
+      "days": 1,
+      "reason": "Family function",
       "status": "Approved"
     }
   ],

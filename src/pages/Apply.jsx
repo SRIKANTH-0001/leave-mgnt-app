@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
 import { calculateLeaveDays } from '../data'
-import { useLeaves } from '../context/LeaveContext'
-import { useLeaveBalance } from '../hooks/useLeaveBalance'
+import { applyLeave } from '../features/leaves/leavesSlice'
+import { selectLeaveBalance } from '../features/leaves/leaveSelectors'
 import LeaveForm from '../components/LeaveForm'
 
 const Apply = () => {
     const navigate = useNavigate()
-    const { leaves, leaveTypes, applyLeave } = useLeaves()
-    const { balances } = useLeaveBalance(leaves, leaveTypes)
+    const dispatch = useDispatch()
+    const leaves = useSelector((state) => state.leaves.items)
+    const leaveTypes = useSelector((state) => state.leaves.leaveTypes)
+    const { balances } = useSelector(selectLeaveBalance)
     const [formData, setFormData] = useState({
         type: '',
         from: '',
@@ -130,8 +133,15 @@ const Apply = () => {
         }
         setFormError('')
 
+        const nextId = Math.max(
+            leaves.length,
+            ...leaves
+                .map((leave) => Number(leave.id))
+                .filter((id) => Number.isSafeInteger(id))
+        ) + 1
+
         const newLeave = {
-            id: Math.max(0, ...leaves.map((leave) => Number(leave.id))) + 1,
+            id: nextId,
             type: formData.type,
             from: formData.from,
             to: formData.to,
@@ -141,7 +151,7 @@ const Apply = () => {
         }
         setIsSaving(true);
         try {
-            await applyLeave(newLeave)
+            await dispatch(applyLeave(newLeave)).unwrap()
             setFormError('')
             setFormData({
                 type: '',
@@ -161,6 +171,7 @@ const Apply = () => {
     return (
         <main className="mx-auto mt-7 mb-14 w-[calc(100%-64px)] max-w-[1080px] max-[641px]:mt-7 max-[641px]:w-[calc(100%-40px)] max-[391px]:w-[calc(100%-32px)]">
             <LeaveForm
+                leaveTypes={leaveTypes}
                 formData={formData}
                 formError={formError}
                 errors={errors}

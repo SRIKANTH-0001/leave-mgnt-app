@@ -1,5 +1,3 @@
-import { useLeaves } from "../context/LeaveContext"
-
 const formControlClasses = "h-[41px] w-full min-w-0 rounded-lg border border-[#cfd4e7] bg-white px-3 text-[13px] text-[#171717] focus:border-[#4939d2] focus:outline-2 focus:outline-[#4939d2]/15 aria-invalid:border-[#b42318] aria-invalid:focus:border-[#b42318] max-[641px]:h-14 max-[641px]:rounded-xl max-[641px]:px-4 max-[641px]:text-[17px] max-[391px]:h-[50px] max-[391px]:text-[15px]"
 const textareaClasses = "h-[77px] w-full min-w-0 resize-y rounded-lg border border-[#cfd4e7] bg-white px-3 py-[10px] text-[13px] text-[#171717] focus:border-[#4939d2] focus:outline-2 focus:outline-[#4939d2]/15 aria-invalid:border-[#b42318] aria-invalid:focus:border-[#b42318] max-[641px]:h-[110px] max-[641px]:rounded-xl max-[641px]:px-4 max-[641px]:py-[14px] max-[641px]:text-[17px] max-[391px]:h-[95px] max-[391px]:text-[15px]"
 const fieldClass = "flex min-w-0 flex-col gap-[7px] max-[641px]:gap-[10px]"
@@ -8,6 +6,7 @@ const errorClass = "text-[12px] leading-[normal] text-[#b42318]"
 const panelClass = "min-w-0 rounded-xl border border-[#dfe3f1] bg-white p-[22px] max-[641px]:rounded-[18px] max-[641px]:p-6 max-[391px]:p-[18px]"
 
 const LeaveForm = ({
+    leaveTypes,
     formData,
     formError,
     errors,
@@ -18,8 +17,6 @@ const LeaveForm = ({
     daysLeft,
     isSaving
 }) => {
-    const { leaveTypes } = useLeaves()
-
     return (
         <form className={`${panelClass} mx-auto w-full max-w-[640px] flex flex-col gap-[14px] max-[641px]:gap-5`} onSubmit={handleFormSubmit} noValidate>
             <h2 className="mb-px text-[16px] leading-[normal] font-bold max-[641px]:mb-[2px] max-[641px]:text-[24px]">Apply leave</h2>

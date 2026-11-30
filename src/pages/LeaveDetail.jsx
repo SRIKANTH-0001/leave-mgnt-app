@@ -1,20 +1,22 @@
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { useLeaves } from '../context/LeaveContext'
+import { useDispatch, useSelector } from 'react-redux'
+import { cancelLeave } from '../features/leaves/leavesSlice'
 import StatusBadge from '../components/StatusBadge';
 
 
 const LeaveDetail = () => {
     const { id } = useParams();
     const navigate = useNavigate();
-    const { leaves, loading, error, cancelLeave } = useLeaves()
+    const dispatch = useDispatch()
+    const { items: leaves, status, error } = useSelector((state) => state.leaves)
     const [cancelError, setCancelError] = useState("");
     const leave = leaves.find((item) => String(item.id) === String(id));
 
     const handleCancel = async () => {
         setCancelError("");
         try {
-            await cancelLeave(leave.id);
+            await dispatch(cancelLeave(leave.id)).unwrap();
             navigate("/history");
         } catch (error) {
             setCancelError(`Could not cancel the leave: ${error.message}`);
@@ -22,7 +24,7 @@ const LeaveDetail = () => {
     };
 
 
-    if (loading) return <p>Loading leave...</p>;
+    if (status === "idle" || status === "loading") return <p>Loading leave...</p>;
     if (error) return <p>Error: {error}</p>;
     if (!leave) return <p>Leave with given id is not found</p>;
 

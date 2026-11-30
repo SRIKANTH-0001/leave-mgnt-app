@@ -1,5 +1,5 @@
-import { useLeaves } from "../context/LeaveContext"
-import { useLeaveBalance } from "../hooks/useLeaveBalance"
+import { useSelector } from "react-redux"
+import { selectLeaveBalance } from "../features/leaves/leaveSelectors"
 
 const progressColors = {
     purple: "bg-[#4939d2]",
@@ -9,8 +9,7 @@ const progressColors = {
 }
 
 const BalanceCard = () => {
-    const { leaves, leaveTypes } = useLeaves()
-    const { balances } = useLeaveBalance(leaves, leaveTypes)
+    const { balances } = useSelector(selectLeaveBalance)
 
     return (
         <>
