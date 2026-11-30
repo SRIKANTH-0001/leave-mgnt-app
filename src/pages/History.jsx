@@ -48,8 +48,8 @@ const History = () => {
     const activeFilter = statusFilter || 'All';
 
   return (
-    <main className="page-content">
-      {actionError && <p className="form-error" role="alert">{actionError}</p>}
+    <main className="mx-auto mt-7 mb-14 w-[calc(100%-64px)] max-w-[1080px] max-[641px]:mt-7 max-[641px]:w-[calc(100%-40px)] max-[391px]:w-[calc(100%-32px)]">
+      {actionError && <p className="mb-3 text-[12px] leading-[normal] text-[#b42318]" role="alert">{actionError}</p>}
       <LeaveTable
         leaveHistory={filteredLeaveHistory}
         onCancel={handleCancel}

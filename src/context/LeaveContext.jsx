@@ -3,6 +3,9 @@ import { getLeaves, getLeaveTypes,addLeave, deleteLeave,updateLeaveStatus} from 
 
 export const LeaveContext = createContext(null);
 
+const sortLeavesByLatestStartDate = (leaves) =>
+    [...leaves].sort((first, second) => second.from.localeCompare(first.from));
+
 export function LeaveProvider({ children }) {
     const [leaves, setLeaves] = useState([]);
     const [leaveTypes, setLeaveTypes] = useState([]);
@@ -14,8 +17,7 @@ export function LeaveProvider({ children }) {
         const loadData = async () => {
             try {
                const [leavesData,leaveTypesData] = await Promise.all([getLeaves(), getLeaveTypes()]);
-               leavesData.sort((a,b)=>Number(b.id)-Number(a.id));
-               setLeaves(leavesData);
+               setLeaves(sortLeavesByLatestStartDate(leavesData));
                setLeaveTypes(leaveTypesData);
             } catch (error) {
                 setError(error.message);
@@ -26,46 +28,30 @@ export function LeaveProvider({ children }) {
         loadData();
     }, []);
 
-    const applyLeave=async(newLeave)=>{
-        setError("");
-        try {
-           const addedLeave=await addLeave(newLeave);
-           setLeaves(previousLeaves=>[addedLeave,...previousLeaves]);
-           return addedLeave;
-       } catch (error) {
-            setError(error.message);
-            throw error;
-       }
-       
-    }
+    const applyLeave = async (newLeave) => {
+        const addedLeave = await addLeave(newLeave);
+        setLeaves((previousLeaves) =>
+            sortLeavesByLatestStartDate([...previousLeaves, addedLeave])
+        );
+        return addedLeave;
+    };
 
-    const cancelLeave=async(id)=>{
-        setError("");
-        try{
-            await deleteLeave(id);
-            setLeaves(prevLeaves=>
-                prevLeaves.filter(leave=>String(leave.id)!==String(id)));
-            return true;
-        }catch(error){
-            setError(error.message);
-            throw error;
-        }
-    }
+    const cancelLeave = async (id) => {
+        await deleteLeave(id);
+        setLeaves((previousLeaves) =>
+            previousLeaves.filter((leave) => String(leave.id) !== String(id))
+        );
+        return true;
+    };
 
     const reviewLeave = async (id, status) => {
-        setError("");
-        try {
-            const updatedLeave = await updateLeaveStatus(id, status);
-            setLeaves((previousLeaves) =>
-                previousLeaves.map((leave) =>
-                    String(leave.id) === String(id) ? updatedLeave : leave
-                )
-            );
-            return updatedLeave;
-        } catch (error) {
-            setError(error.message);
-            throw error;
-        }
+        const updatedLeave = await updateLeaveStatus(id, status);
+        setLeaves((previousLeaves) =>
+            previousLeaves.map((leave) =>
+                String(leave.id) === String(id) ? updatedLeave : leave
+            )
+        );
+        return updatedLeave;
     };
 
     const approveLeave = (id) => reviewLeave(id, "Approved");

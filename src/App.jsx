@@ -1,35 +1,29 @@
-import "./App.css"
 import Header from "./components/Header"
 import { Routes, Route } from "react-router-dom"
 import { useLeaves } from "./context/LeaveContext"
-import Home from "./pages/Home"
-import History from "./pages/History"
-import Apply from "./pages/Apply"
-import LeaveDetail from "./pages/LeaveDetail"
-import NotFound from "./pages/NotFound"
+import Home from "./pages/Home";
+import History from "./pages/History";
+import Apply from "./pages/Apply";
+import LeaveDetail from "./pages/LeaveDetail";
+import NotFound from "./pages/NotFound";
 
 function App() {
-  const {
-    loading,
-    error,
-  } = useLeaves()
+  const { loading, error } = useLeaves()
 
   if (loading) {
     return (
       <>
         <Header />
-        <main className="page-content">Loading...</main>
+        <main className="mx-auto mt-7 mb-14 w-[calc(100%-64px)] max-w-[1080px] max-[641px]:mt-7 max-[641px]:w-[calc(100%-40px)] max-[391px]:w-[calc(100%-32px)]">Loading...</main>
       </>
-    )
-  }
-
-  if (error) {
+    );
+  } else if (error) {
     return (
       <>
         <Header />
-        <main className="page-content">Error: {error}</main>
+        <main className="mx-auto mt-7 mb-14 w-[calc(100%-64px)] max-w-[1080px] max-[641px]:mt-7 max-[641px]:w-[calc(100%-40px)] max-[391px]:w-[calc(100%-32px)]">Error: {error}</main>
       </>
-    )
+    );
   }
 
   return (
