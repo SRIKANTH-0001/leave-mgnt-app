@@ -1,10 +1,10 @@
 import BalanceCard from '../components/BalanceCard'
-import StatusBadge from '../components/StatusBadge';
-import { useSelector } from 'react-redux'
+import StatusBadge from '../components/StatusBadge.tsx';
+import { useAppSelector } from '../store/hooks';
 import { selectRecentLeaves } from '../features/leaves/leaveSelectors'
 
 const Home = () => {
-    const recentLeaves = useSelector(selectRecentLeaves).slice(0, 3);
+    const recentLeaves = useAppSelector(selectRecentLeaves).slice(0, 4);
     return (
         <main className="mx-auto mt-7 mb-14 w-[calc(100%-64px)] max-w-[1080px] max-[641px]:mt-7 max-[641px]:w-[calc(100%-40px)] max-[391px]:w-[calc(100%-32px)]">
             <BalanceCard />

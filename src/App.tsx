@@ -1,17 +1,17 @@
 import { useEffect } from "react"
 import Header from "./components/Header"
 import { Routes, Route } from "react-router-dom"
-import { useDispatch, useSelector } from "react-redux"
 import { fetchLeaves, fetchLeaveTypes } from "./features/leaves/leavesSlice"
-import Home from "./pages/Home";
-import History from "./pages/History";
+import Home from "./pages/Home.tsx";
+import History from "./pages/History.tsx";
 import Apply from "./pages/Apply";
-import LeaveDetail from "./pages/LeaveDetail";
-import NotFound from "./pages/NotFound";
+import LeaveDetail from "./pages/LeaveDetail.tsx";
+import NotFound from "./pages/NotFound.tsx";
+import { useAppDispatch, useAppSelector } from "./store/hooks"
 
 function App() {
-  const dispatch = useDispatch()
-  const { status, error, leaveTypesStatus, leaveTypesError } = useSelector(
+  const dispatch = useAppDispatch()
+  const { status, error, leaveTypesStatus, leaveTypesError } = useAppSelector(
     (state) => state.leaves
   )
 

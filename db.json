@@ -19,7 +19,7 @@
   "leaves": [
     {
       "id": "1",
-      "type": "Earned",
+      "type": "earned",
       "from": "2026-11-27",
       "to": "2026-11-28",
       "days": 2,
@@ -28,7 +28,7 @@
     },
     {
       "id": "2",
-      "type": "Earned",
+      "type": "earned",
       "from": "2026-11-26",
       "to": "2026-11-28",
       "days": 3,
@@ -37,7 +37,7 @@
     },
     {
       "id": "3",
-      "type": "Earned",
+      "type": "earned",
       "from": "2026-11-26",
       "to": "2026-11-26",
       "days": 1,
@@ -45,21 +45,39 @@
       "status": "Approved"
     },
     {
-      "id": "oi__5oBmPL0",
-      "type": "Casual",
+      "id": "4",
+      "type": "casual",
       "from": "2026-12-01",
       "to": "2026-12-01",
       "days": 1,
       "reason": "Family Function",
-      "status": "Pending"
+      "status": "Rejected"
     },
     {
-      "id": 5,
-      "type": "Casual",
+      "id": "5",
+      "type": "casual",
       "from": "2026-12-02",
       "to": "2026-12-02",
       "days": 1,
       "reason": "Family function",
+      "status": "Approved"
+    },
+    {
+      "id": "6",
+      "type": "casual",
+      "from": "2026-12-01",
+      "to": "2026-12-01",
+      "days": 1,
+      "reason": "Uncle Marriage",
+      "status": "Pending"
+    },
+    {
+      "type": "earned",
+      "from": "2026-12-03",
+      "to": "2026-12-03",
+      "days": 1,
+      "reason": "I Have All India hackathon in Chennai.So,I have to gooooo...",
+      "id": "7",
       "status": "Approved"
     }
   ],

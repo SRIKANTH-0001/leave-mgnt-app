@@ -1,19 +1,24 @@
 import { useState } from 'react'
-import LeaveTable from '../components/LeaveTable'
+import LeaveTable, { type LeaveFilter } from '../components/LeaveTable.tsx'
 import { useSearchParams } from 'react-router-dom'
-import { useDispatch, useSelector } from 'react-redux'
+import { useAppDispatch,useAppSelector } from '../store/hooks.ts'
 import { cancelLeave, updateLeaveStatus } from '../features/leaves/leavesSlice'
 import { selectRecentLeaves } from '../features/leaves/leaveSelectors'
+import type { LeaveStatus } from '../types/leave'
+
+const isLeaveStatus = (value: string | null): value is LeaveStatus =>
+  value === "Pending" || value === "Approved" || value === "Rejected"
 
 const History = () => {
-    const dispatch = useDispatch()
-    const leaves = useSelector(selectRecentLeaves)
+    const dispatch = useAppDispatch()
+    const leaves = useAppSelector(selectRecentLeaves)
     const [searchParams, setSearchParams] = useSearchParams()
     const [actionError, setActionError] = useState('')
-    const statusFilter = searchParams.get('status');
+    const statusParam = searchParams.get("status")
+    const statusFilter = isLeaveStatus(statusParam) ? statusParam : null
     const filteredLeaveHistory = statusFilter ? leaves.filter(leave => leave.status === statusFilter) : leaves;
 
-    const onFilterChange = (status) => {
+    const onFilterChange = (status:LeaveFilter) => {
         const newSearchParams = new URLSearchParams(searchParams);
         if(status === 'All'){
             newSearchParams.delete('status');
@@ -23,26 +28,28 @@ const History = () => {
         setSearchParams(newSearchParams);
     };
 
-    const handleCancel = async (id) => {
+    const handleCancel = async (id:string) => {
         setActionError('')
         try {
             await dispatch(cancelLeave(id)).unwrap()
             setSearchParams({})
         } catch (error) {
-            setActionError(error.message)
+            const message=error instanceof Error?error.message:String(error);
+            setActionError(message)
         }
     };
 
-    const handleReview = async (id, status) => {
+    const handleReview = async (id:string, status:LeaveStatus) => {
         setActionError('')
         try {
             await dispatch(updateLeaveStatus({ leaveId: id, status })).unwrap()
         } catch (error) {
-            setActionError(error.message)
+            const message=error instanceof Error?error.message:String(error);
+            setActionError(message)
         }
     };
 
-    const activeFilter = statusFilter || 'All';
+    const activeFilter: LeaveFilter = statusFilter ?? "All"
 
   return (
     <main className="mx-auto mt-7 mb-14 w-[calc(100%-64px)] max-w-[1080px] max-[641px]:mt-7 max-[641px]:w-[calc(100%-40px)] max-[391px]:w-[calc(100%-32px)]">

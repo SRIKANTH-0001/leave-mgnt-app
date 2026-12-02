@@ -1,25 +1,27 @@
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { useDispatch, useSelector } from 'react-redux'
+import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { cancelLeave } from '../features/leaves/leavesSlice'
-import StatusBadge from '../components/StatusBadge';
+import StatusBadge from '../components/StatusBadge.tsx';
 
 
 const LeaveDetail = () => {
-    const { id } = useParams();
+    const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
-    const dispatch = useDispatch()
-    const { items: leaves, status, error } = useSelector((state) => state.leaves)
+    const dispatch = useAppDispatch()
+    const { items: leaves, status, error } = useAppSelector(state => state.leaves)
     const [cancelError, setCancelError] = useState("");
     const leave = leaves.find((item) => String(item.id) === String(id));
 
     const handleCancel = async () => {
         setCancelError("");
         try {
+            if (!leave) return;
             await dispatch(cancelLeave(leave.id)).unwrap();
             navigate("/history");
         } catch (error) {
-            setCancelError(`Could not cancel the leave: ${error.message}`);
+            const message = error instanceof Error ? error.message : String(error);
+            setCancelError(`Could not cancel the leave: ${message}`);
         }
     };
 
