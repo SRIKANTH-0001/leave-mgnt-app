@@ -1,8 +1,10 @@
 import  type { Leave, LeaveType ,LeaveStatus} from "./types/leave";
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:3001").replace(/\/+$/, "")
+
 export const getLeaves = async ():Promise<Leave[]> => {
     try {
-        const response = await fetch('http://localhost:3001/leaves');
+        const response = await fetch(`${API_BASE_URL}/leaves`);
 
         if (!response.ok) {
             throw new Error(`Loading Leaves Failed ${response.status}`);
@@ -18,7 +20,7 @@ export const getLeaves = async ():Promise<Leave[]> => {
 
 export const getLeaveTypes = async (): Promise<LeaveType[]> => {
     try {
-        const response = await fetch('http://localhost:3001/leaveTypes');
+        const response = await fetch(`${API_BASE_URL}/leaveTypes`);
 
         if (!response.ok) {
             throw new Error(`Loading Leave Types Failed ${response.status}`);
@@ -36,7 +38,7 @@ export const getLeaveTypes = async (): Promise<LeaveType[]> => {
 export const addLeave = async (leave:Leave):Promise<Leave> => {
 
     try {
-        const response = await fetch('http://localhost:3001/leaves', {
+        const response = await fetch(`${API_BASE_URL}/leaves`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -59,7 +61,7 @@ export const addLeave = async (leave:Leave):Promise<Leave> => {
 
 export const deleteLeave = async (leaveId:string):Promise<void> => {
     try {
-        const response = await fetch(`http://localhost:3001/leaves/${leaveId}`, {
+        const response = await fetch(`${API_BASE_URL}/leaves/${leaveId}`, {
             method: 'DELETE',
         });
         if (!response.ok) {
@@ -73,7 +75,7 @@ export const deleteLeave = async (leaveId:string):Promise<void> => {
 
 export const updateLeaveStatus = async (leaveId:string, status:LeaveStatus):Promise<Leave> => {
     try {
-        const response = await fetch(`http://localhost:3001/leaves/${leaveId}`, {
+        const response = await fetch(`${API_BASE_URL}/leaves/${leaveId}`, {
             method: 'PATCH',
             headers: {
                 'Content-Type': 'application/json'
@@ -97,7 +99,7 @@ export const updateLeaveStatus = async (leaveId:string, status:LeaveStatus):Prom
 export const getLeaveById = async (id:string):Promise<Leave|null> => {
     
     try {
-        const response = await fetch(`http://localhost:3001/leaves/${id}`);
+        const response = await fetch(`${API_BASE_URL}/leaves/${id}`);
         if (response.status === 404) {
             return null;
         }
