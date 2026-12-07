@@ -9,19 +9,29 @@ A responsive leave management application built with React and TypeScript. Users
 
 ## Screenshots
 
-Screenshots are not included yet. Capture the application and save the image files in `docs/screenshots/`. Suggested screenshots:
+- Leave balance cards and Recent requests:
 
-- `dashboard.png` — leave balance cards and recent requests
-- `apply-form.png` — leave application form
-- `leave-history.png` — history table and status filters
-- `leave-details.png` — individual leave request details
-- `mobile-dashboard.png` — responsive mobile layout
+<img width="1912" height="856" alt="image" src="https://github.com/user-attachments/assets/c72c858c-7208-4bf3-ab88-488842b7087a" />
 
-Embed each screenshot here after adding it to the repository. For example:
+- Leave application form:
 
-```md
-![Leave dashboard](docs/screenshots/dashboard.png)
-```
+<img width="1914" height="860" alt="image" src="https://github.com/user-attachments/assets/949446bc-f3f7-4e64-8b72-99a5dd651e97" />
+
+- History table and status filters:
+
+<img width="1919" height="860" alt="image" src="https://github.com/user-attachments/assets/a4ae3185-1a75-46f6-884e-609b9074c47b" />
+
+- Individual leave request details:
+
+<img width="1919" height="863" alt="image" src="https://github.com/user-attachments/assets/e1f9e23f-46fb-457f-8e32-00aec331f1b8" />
+
+
+- Responsive mobile layout:
+
+<img width="647" height="807" alt="image" src="https://github.com/user-attachments/assets/01010c29-3ce9-42a7-b9cb-a2a321166346" />
+
+<img width="556" height="821" alt="image" src="https://github.com/user-attachments/assets/408582f0-bcf5-4ea5-ab4f-2acb4f630e8d" />
+
 
 ## Features
 
