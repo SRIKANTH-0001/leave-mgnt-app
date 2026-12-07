@@ -4,7 +4,9 @@
 
 https://leave-mgnt-app.vercel.app/
 
-**GitHub Repository:** [SRIKANTH-0001/leave-mgnt-app](https://github.com/SRIKANTH-0001/leave-mgnt-app)
+**GitHub Repository:**
+
+[SRIKANTH-0001/leave-mgnt-app](https://github.com/SRIKANTH-0001/leave-mgnt-app)
 
 ## Overview
 
