@@ -1,6 +1,9 @@
 # Leave Management App
 
-**Live Demo:** Add the Vercel URL after deployment  
+**Live Demo:**
+
+https://leave-mgnt-app.vercel.app/
+
 **GitHub Repository:** [SRIKANTH-0001/leave-mgnt-app](https://github.com/SRIKANTH-0001/leave-mgnt-app)
 
 ## Overview
